@@ -588,16 +588,12 @@ sub body_rss {
 
         if ($selected_part && $complete_decoded_body{$selected_part}) # return only selected part, if exists
         {
-            return encode("utf-8",
-                          $complete_decoded_body{$selected_part}
-                      );
+            return $complete_decoded_body{$selected_part};
         }
         else                    # return whichever part is bigger
         {
-            return encode("utf-8",
-                          (length $complete_decoded_body{"html"} > length $complete_decoded_body{"plain"}) ?
-                          $complete_decoded_body{"html"} : $complete_decoded_body{"plain"}
-                      );
+            return (length $complete_decoded_body{"html"} > length $complete_decoded_body{"plain"}) ?
+                   $complete_decoded_body{"html"} : $complete_decoded_body{"plain"};
         }
 
     }
